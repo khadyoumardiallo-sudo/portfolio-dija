@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — Khady Oumar Diallo</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.25; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.08); }
+    }
+
+    @keyframes fadeSection {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-float {
+      animation: gentleFloat 5s ease-in-out infinite;
+    }
+
+    .animate-glow {
+      animation: glowPulse 4.5s ease-in-out infinite;
+    }
+
+    .section-reveal {
+      animation: fadeSection 0.25s ease-out;
+    }
+
+    .card-hover-elevate {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-hover-elevate:hover {
+      transform: translateY(-4px);
+      border-color: rgba(139, 92, 246, 0.55);
+      box-shadow: 0 16px 32px -8px rgba(139, 92, 246, 0.2), 0 0 0 1px rgba(139, 92, 246, 0.2);
+    }
+
+    .glass-card {
+      background: rgba(24, 27, 40, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(46, 51, 72, 0.85);
+    }
+
+    html:not(.dark) .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+    }
+
+    .zoom-cursor {
+      cursor: zoom-in;
+    }
+
+    .nav-link.is-active {
+      color: #a78bfa;
+      font-weight: 700;
+    }
+
+    .mobile-nav-link.is-active {
+      color: #a78bfa;
+    }
+  </style>
+</head>
+<body class="bg-[#101320] text-gray-100 dark:bg-[#101320] dark:text-gray-100 font-sans antialiased selection:bg-purple-600 selection:text-white pb-24 lg:pb-0 transition-colors duration-200">
+
+  <!-- HEADER / NAVBAR -->
+  <header class="sticky top-0 z-40 bg-[#101320]/85 backdrop-blur-md border-b border-[#2e3348]/70">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#accueil" data-section="accueil" class="nav-trigger flex items-center gap-3 group" aria-label="Accueil KD">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-violet-600 to-indigo-500 flex items-center justify-center font-bold text-lg text-white shadow-lg shadow-violet-500/25 group-hover:scale-105 transition-transform">
+          KD
+        </div>
+        <span class="font-bold text-sm tracking-tight text-white hidden sm:inline">Khady Oumar Diallo</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-300">
+        <a href="#accueil" data-section="accueil" class="nav-link is-active hover:text-violet-400 transition-colors">Accueil</a>
+        <a href="#apropos" data-section="apropos" class="nav-link hover:text-violet-400 transition-colors">À propos</a>
+        <a href="#formation" data-section="formation" class="nav-link hover:text-violet-400 transition-colors">Formation</a>
+        <a href="#competences" data-section="competences" class="nav-link hover:text-violet-400 transition-colors">Compétences</a>
+        <a href="#projets" data-section="projets" class="nav-link hover:text-violet-400 transition-colors">Projets</a>
+        <a href="#certifications" data-section="certifications" class="nav-link hover:text-violet-400 transition-colors">Certifications</a>
+        <a href="#contact" data-section="contact" class="nav-link hover:text-violet-400 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="themeToggle" type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-full bg-[#181b28] border border-[#2e3348] text-gray-300 hover:text-violet-400 flex items-center justify-center transition-colors" aria-label="Changer le thème">
+          <i id="themeIcon" data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+        <a href="https://wa.me/221771911158" target="_blank" rel="noopener noreferrer" class="hidden sm:flex px-4 py-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-semibold hover:bg-emerald-500/20 transition-all items-center gap-1.5">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          <span>WhatsApp</span>
+        </a>
+        <a href="#contact" data-section="contact" class="nav-trigger px-4 py-2.5 rounded-full bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold shadow-lg shadow-violet-600/30 transition-all hover:scale-105 active:scale-95 flex items-center gap-1.5">
+          <span>Contact</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-10 space-y-20">
+
+    <!-- 1. HERO / ACCUEIL -->
+    <section id="accueil" class="portfolio-section section-reveal grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-2">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          Disponible pour stages &amp; alternances • 2026
+        </div>
+
+        <div>
+          <span class="text-xs font-mono text-violet-400 uppercase tracking-widest block mb-1">Ingénierie Numérique &amp; Référent Digital</span>
+          <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
+            Khady Oumar <span class="bg-gradient-to-r from-violet-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">Diallo</span>
+          </h1>
+          <p class="text-xl sm:text-2xl text-violet-300 font-medium mt-3">
+            Développeuse Web &amp; Référent Digital Lab'Al • Telly Tech &amp; UNCHK
+          </p>
+        </div>
+
+        <p class="text-gray-300 text-base leading-relaxed">
+          Basée à <strong>Dakar, Guédiawaye (Sénégal)</strong>, je développe des applications et sites web tout en suivant une formation de <strong>Référent Digital Lab'Al chez Telly Tech</strong> et ma licence en informatique à l'<strong>UNCHK</strong>.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#formation" data-section="formation" class="nav-trigger px-5 py-3 rounded-xl bg-[#181b28] hover:bg-[#212534] border border-violet-500/40 text-violet-300 font-semibold text-sm transition-all flex items-center gap-2">
+            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+            <span>Voir ma formation</span>
+          </a>
+          <a href="#projets" data-section="projets" class="nav-trigger px-5 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 text-white font-semibold text-sm shadow-xl shadow-violet-600/30 transition-all flex items-center gap-2">
+            <i data-lucide="folder-git-2" class="w-4 h-4"></i>
+            <span>Découvrir mes projets</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-[#2e3348]/60 text-center">
+          <div class="p-3 rounded-xl bg-[#181b28]/60 border border-[#2e3348]/60">
+            <div class="text-2xl font-extrabold text-white">Lab'Al</div>
+            <div class="text-[11px] font-mono text-gray-400 mt-0.5">Référent Digital</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#181b28]/60 border border-[#2e3348]/60">
+            <div class="text-2xl font-extrabold text-violet-400">3</div>
+            <div class="text-[11px] font-mono text-gray-400 mt-0.5">Certifications</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#181b28]/60 border border-[#2e3348]/60">
+            <div class="text-2xl font-extrabold text-emerald-400">3+</div>
+            <div class="text-[11px] font-mono text-gray-400 mt-0.5">Projets Déployés</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARTE PORTRAIT -->
+      <div class="lg:col-span-5">
+        <div class="relative p-7 rounded-3xl glass-card shadow-2xl overflow-hidden card-hover-elevate">
+          <div class="absolute -top-24 -right-24 w-64 h-64 bg-violet-600/30 rounded-full blur-3xl animate-glow pointer-events-none"></div>
+
+          <div class="relative z-10 flex flex-col items-center">
+            <div class="w-full flex items-center justify-between text-[11px] font-mono text-gray-400 mb-4 pb-3 border-b border-[#2e3348]/70">
+              <span class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> PORTRAIT CANDIDATE
+              </span>
+              <span>DAKAR • SÉNÉGAL</span>
+            </div>
+
+            <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border-2 border-violet-500/40 shadow-2xl group zoom-cursor animate-float bg-[#0a0d1a]" onclick="openPhotoModal()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openPhotoModal()" title="Cliquer pour voir en grand">
+              <img
+                id="main-profile-img"
+                src="image/dija bb.jpeg"
+                alt="Khady Oumar Diallo — Développeuse Web & Référent Digital"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80';"
+              />
+
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0a0d1a] via-[#0a0d1a]/80 to-transparent p-4 z-20 flex items-end justify-between">
+                <div>
+                  <span class="text-[10px] font-mono text-violet-400 block uppercase">RÉFÉRENT DIGITAL LAB'AL</span>
+                  <span class="text-base font-bold text-white block">Khady O. Diallo</span>
+                </div>
+                <div class="w-9 h-9 rounded-xl bg-violet-600/90 border border-violet-400/50 flex items-center justify-center text-white shadow-lg">
+                  <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-xs text-gray-400 font-mono mt-3 flex items-center gap-1.5">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-violet-400"></i>
+              <span>Cliquer pour agrandir</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. À PROPOS -->
+    <section id="apropos" class="portfolio-section section-reveal space-y-6">
+      <div>
+        <span class="text-xs font-mono text-violet-400 uppercase tracking-widest">— Profil &amp; Vision</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">À propos de moi</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-4">
+          <div class="rounded-3xl overflow-hidden border border-[#2e3348] bg-[#0a0d1a] aspect-[4/3]">
+            <img
+              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80"
+              alt="Travail collaboratif et développement numérique"
+              class="w-full h-full object-cover opacity-90"
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 p-8 rounded-3xl glass-card border border-[#2e3348] space-y-4">
+          <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+            Je suis <strong>Khady Oumar Diallo</strong>, étudiante en informatique à l'<strong>Université Numérique Cheikh Hamidou Kane (UNCHK)</strong> et en formation de <strong>Référent Digital Lab'Al chez Telly Tech</strong>.
+          </p>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            J'allie le développement d'interfaces web, la logique algorithmique et la transformation numérique afin de concevoir des outils simples, utiles et accessibles.
+          </p>
+          <div class="p-4 rounded-2xl bg-[#101320] border border-violet-500/25">
+            <span class="text-[11px] font-mono text-violet-400 uppercase block mb-1">Objectif</span>
+            <p class="text-sm text-gray-200">
+              Contribuer à l'innovation numérique et évoluer au sein d'équipes techniques ou de projets digitaux à fort impact.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 p-6 rounded-3xl glass-card border border-[#2e3348] space-y-4">
+          <h3 class="font-bold text-white text-base">Repères rapides</h3>
+          <ul class="space-y-3 text-xs text-gray-300">
+            <li class="flex justify-between border-b border-[#2e3348]/60 pb-2">
+              <span class="text-gray-400">Localisation</span>
+              <strong class="text-white">Guédiawaye, Dakar</strong>
+            </li>
+            <li class="flex justify-between border-b border-[#2e3348]/60 pb-2">
+              <span class="text-gray-400">Formation actuelle</span>
+              <strong class="text-emerald-400">Référent Digital Lab'Al</strong>
+            </li>
+            <li class="flex justify-between border-b border-[#2e3348]/60 pb-2">
+              <span class="text-gray-400">Université</span>
+              <strong class="text-violet-300">UNCHK</strong>
+            </li>
+            <li class="flex justify-between">
+              <span class="text-gray-400">Anglais</span>
+              <strong class="text-white">Intermédiaire</strong>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FORMATION -->
+    <section id="formation" class="portfolio-section section-reveal space-y-6">
+      <div>
+        <span class="text-xs font-mono text-violet-400 uppercase tracking-widest">— Parcours Académique &amp; Formations</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">Mes Formations</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-2xl glass-card border border-emerald-500/35 card-hover-elevate space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono text-emerald-400 uppercase">TELLY TECH</span>
+            <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">En cours</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Formation Référent Digital Lab'Al</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            Formation en cours chez Telly Tech dédiée au référentiel digital, à l'accompagnement numérique et à la gestion de solutions digitales.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl glass-card border border-violet-500/35 card-hover-elevate space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono text-violet-400 uppercase">UNCHK • DAKAR</span>
+            <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/30">2024–2026</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Licence en Informatique</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            Université Numérique Cheikh Hamidou Kane — Algorithmique, architecture informatique, développement web et applications.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl glass-card border border-[#2e3348] card-hover-elevate space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono text-amber-400 uppercase">DIGITAL SÉNÉGAL</span>
+            <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">2024</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Formation en Marketing Digital</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            Communication numérique, gestion des réseaux sociaux et création de contenus.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl glass-card border border-[#2e3348] card-hover-elevate space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono text-cyan-400 uppercase">ÉCOLE MAÏEUTIQUE</span>
+            <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">2023–2024</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Baccalauréat Scientifique (Série S2)</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            Diplôme obtenu à l'École Maïeutique, Sénégal.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. COMPÉTENCES -->
+    <section id="competences" class="portfolio-section section-reveal space-y-6">
+      <div>
+        <span class="text-xs font-mono text-violet-400 uppercase tracking-widest">— Stack Technique &amp; Langues</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">Compétences</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl glass-card border border-[#2e3348] card-hover-elevate space-y-3">
+          <h4 class="font-bold text-white text-base">Développement Web</h4>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            Interfaces responsives et interactives avec les standards du web et frameworks CSS.
+          </p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#101320] text-gray-300 border border-[#2e3348]">HTML</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#101320] text-gray-300 border border-[#2e3348]">CSS</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#101320] text-gray-300 border border-[#2e3348]">JavaScript</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#101320] text-gray-300 border border-[#2e3348]">Bootstrap</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#101320] text-gray-300 border border-[#2e3348]">Tailwind</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl glass-card border border-[#2e3348] card-hover-elevate space-y-3">
+          <h4 class="font-bold text-white text-base">Langages, Git &amp; Outils</h4>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            Programmation, gestion de versions et environnements de développement.
+          </p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#101320] text-gray-300 border border-[#2e3348]">Java</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#101320] text-gray-300 border border-[#2e3348]">Python (bases)</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#101320] text-gray-300 border border-[#2e3348]">Git</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#101320] text-gray-300 border border-[#2e3348]">GitHub</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#101320] text-gray-300 border border-[#2e3348]">VS Code</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl glass-card border border-[#2e3348] card-hover-elevate space-y-3">
+          <h4 class="font-bold text-white text-base">Digital, Bureautique &amp; Langues</h4>
+          <ul class="space-y-1.5 text-xs text-gray-300">
+            <li class="flex justify-between"><span class="text-gray-400">Français :</span><strong class="text-white">Excellent</strong></li>
+            <li class="flex justify-between"><span class="text-gray-400">Wolof :</span><strong class="text-white">Courant</strong></li>
+            <li class="flex justify-between"><span class="text-gray-400">Anglais :</span><strong class="text-white">Intermédiaire</strong></li>
+            <li class="flex justify-between"><span class="text-gray-400">Outils :</span><strong class="text-white">Word, Excel, SEO</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROJETS AVEC PHOTOS -->
+    <section id="projets" class="portfolio-section section-reveal space-y-6">
+      <div>
+        <span class="text-xs font-mono text-violet-400 uppercase tracking-widest">— Réalisations Web</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">Mes Projets</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Projet 1 -->
+        <div class="glass-card rounded-3xl border border-[#2e3348] overflow-hidden card-hover-elevate flex flex-col justify-between group">
+          <div>
+            <div class="relative aspect-video bg-black border-b border-[#2e3348] overflow-hidden flex items-center justify-center p-3">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20500%20500%27%3E%3Crect%20width%3D%27500%27%20height%3D%27500%27%20fill%3D%27%23000000%27/%3E%3Ccircle%20cx%3D%27250%27%20cy%3D%27250%27%20r%3D%27230%27%20fill%3D%27%230a4f36%27/%3E%3Cpath%20d%3D%27M65%20245%20C140%20225%2C%20230%20185%2C%20300%20115%20C275%20145%2C%20265%20180%2C%20270%20215%20C325%20210%2C%20375%20215%2C%20425%20225%20C340%20220%2C%20245%20235%2C%2065%20245%27%20fill%3D%27%23f5bd1f%27/%3E%3Ctext%20x%3D%27250%27%20y%3D%27285%27%20text-anchor%3D%27middle%27%20fill%3D%27%23f5bd1f%27%20font-family%3D%27Georgia%2C%20serif%27%20font-size%3D%2758%27%20font-weight%3D%27bold%27%3EZeynab%3C/text%3E%3Ctext%20x%3D%27250%27%20y%3D%27342%27%20text-anchor%3D%27middle%27%20fill%3D%27%2307140e%27%20font-family%3D%27Arial%2C%20sans-serif%27%20font-size%3D%2732%27%20font-weight%3D%27900%27%3EC%C3%A9r%C3%A9ales%3C/text%3E%3C/svg%3E"
+                alt="Céréales Locales — Thiéré, Thiakry, Araw"
+                class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+              />
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 border border-violet-500/30 text-[10px] font-mono text-violet-300">
+                E-Commerce
+              </span>
+            </div>
+            <div class="p-6 space-y-3">
+              <h3 class="text-xl font-bold text-white">Céréales Locales (Thiéré, Thiakry, Araw)</h3>
+              <p class="text-xs text-gray-400 leading-relaxed">
+                Site dédié aux céréales locales et produits agroalimentaires disponibles en plusieurs formats.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <a href="https://yazeynabcerealeslocal-corrige.vercel.app" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-[#101320] hover:bg-violet-600/20 border border-[#2e3348] text-xs font-mono text-violet-300 flex items-center justify-center gap-2 transition-all">
+              <span>Voir le site</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Projet 2 -->
+        <div class="glass-card rounded-3xl border border-[#2e3348] overflow-hidden card-hover-elevate flex flex-col justify-between group">
+          <div>
+            <div class="relative aspect-video bg-[#0a0d1a] border-b border-[#2e3348] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80"
+                alt="Application Gestion des Étudiants"
+                class="w-full h-full object-cover opacity-85 transition-transform duration-500 group-hover:scale-105"
+              />
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 border border-emerald-500/30 text-[10px] font-mono text-emerald-300">
+                Application Web
+              </span>
+            </div>
+            <div class="p-6 space-y-3">
+              <h3 class="text-xl font-bold text-white">Gestion des Étudiants</h3>
+              <p class="text-xs text-gray-400 leading-relaxed">
+                Interface interactive de gestion, recherche, filtrage et suivi des dossiers étudiants.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <a href="https://projet-application.vercel.app" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-[#101320] hover:bg-emerald-600/20 border border-[#2e3348] text-xs font-mono text-emerald-300 flex items-center justify-center gap-2 transition-all">
+              <span>Voir le site</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Projet 3 -->
+        <div class="glass-card rounded-3xl border border-[#2e3348] overflow-hidden card-hover-elevate flex flex-col justify-between group">
+          <div>
+            <div class="relative aspect-video bg-[#0a0d1a] border-b border-[#2e3348] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80"
+                alt="Site Vitrine Restaurant"
+                class="w-full h-full object-cover opacity-85 transition-transform duration-500 group-hover:scale-105"
+              />
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 border border-indigo-500/30 text-[10px] font-mono text-indigo-300">
+                Site Vitrine
+              </span>
+            </div>
+            <div class="p-6 space-y-3">
+              <h3 class="text-xl font-bold text-white">Site Vitrine Restaurant</h3>
+              <p class="text-xs text-gray-400 leading-relaxed">
+                Présentation d'un restaurant avec menu, spécialités, horaires et prise de contact.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <a href="https://khadyoumardialloprojetfinal.vercel.app" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-[#101320] hover:bg-indigo-600/20 border border-[#2e3348] text-xs font-mono text-indigo-300 flex items-center justify-center gap-2 transition-all">
+              <span>Voir le site</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CERTIFICATIONS -->
+    <section id="certifications" class="portfolio-section section-reveal space-y-6">
+      <div>
+        <span class="text-xs font-mono text-violet-400 uppercase tracking-widest">— Attestations</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">Certifications</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl glass-card border border-[#2e3348] card-hover-elevate space-y-2">
+          <span class="text-[11px] font-mono text-emerald-400">2024</span>
+          <h3 class="text-lg font-bold text-white">Certification en Marketing Digital — Force N</h3>
+        </div>
+        <div class="p-6 rounded-2xl glass-card border border-[#2e3348] card-hover-elevate space-y-2">
+          <span class="text-[11px] font-mono text-indigo-400">Juillet 2026</span>
+          <h3 class="text-lg font-bold text-white">Certificat en Informatique et Internet — FORCE-N / UNCHK / Mastercard Foundation</h3>
+        </div>
+        <div class="p-6 rounded-2xl glass-card border border-[#2e3348] card-hover-elevate space-y-2">
+          <span class="text-[11px] font-mono text-amber-400">Attestation</span>
+          <h3 class="text-lg font-bold text-white">Parcours d'acculturation à l'entrepreneuriat numérique — FORCE-N / UNCHK / Mastercard Foundation</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT -->
+    <section id="contact" class="portfolio-section section-reveal p-8 sm:p-12 rounded-3xl glass-card border border-[#2e3348] space-y-8">
+      <div class="max-w-2xl space-y-2">
+        <span class="text-xs font-mono text-violet-400 uppercase tracking-widest">— Échangeons</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Contact</h2>
+        <p class="text-sm text-gray-400">
+          Dakar, Guédiawaye • +221 77 191 11 58 • khadyoumardiallo@gmail.com
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <a href="tel:+221771911158" class="p-4 rounded-2xl bg-[#101320] border border-[#2e3348] hover:border-violet-500/50 transition-colors">
+          <span class="text-xs font-mono text-gray-400 block">Téléphone</span>
+          <strong class="text-white">+221 77 191 11 58</strong>
+        </a>
+        <a href="mailto:khadyoumardiallo@gmail.com" class="p-4 rounded-2xl bg-[#101320] border border-[#2e3348] hover:border-violet-500/50 transition-colors">
+          <span class="text-xs font-mono text-gray-400 block">E-mail</span>
+          <strong class="text-violet-300 break-all">khadyoumardiallo@gmail.com</strong>
+        </a>
+        <a href="https://wa.me/221771911158" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-[#101320] border border-[#2e3348] hover:border-emerald-500/50 transition-colors">
+          <span class="text-xs font-mono text-gray-400 block">WhatsApp</span>
+          <strong class="text-emerald-400">Ouvrir une discussion</strong>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODALE PHOTO -->
+  <div id="photo-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4" onclick="closePhotoModal()">
+    <div class="relative max-w-sm w-full bg-[#181b28] border border-[#2e3348] rounded-3xl p-6 shadow-2xl flex flex-col items-center text-center space-y-4" onclick="event.stopPropagation()">
+      <button onclick="closePhotoModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#101320] border border-[#2e3348] text-gray-400 hover:text-white flex items-center justify-center" aria-label="Fermer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="w-56 h-72 rounded-2xl overflow-hidden border-2 border-violet-500/50 bg-black">
+        <img id="modal-img" src="image/dija bb.jpeg" alt="Khady Oumar Diallo" class="w-full h-full object-cover">
+      </div>
+      <div>
+        <h4 class="text-xl font-bold text-white">Khady Oumar Diallo</h4>
+        <p class="text-xs text-violet-400 font-mono">Référent Digital Lab'Al • Telly Tech &amp; UNCHK</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION MOBILE -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#101320]/95 backdrop-blur-lg border-t border-[#2e3348] px-4 py-2 flex items-center justify-around text-[10px] font-mono text-gray-400">
+    <a href="#accueil" data-section="accueil" class="mobile-nav-link is-active flex flex-col items-center gap-1 py-1">
+      <i data-lucide="home" class="w-4 h-4"></i>
+      <span>Accueil</span>
+    </a>
+    <a href="#formation" data-section="formation" class="mobile-nav-link flex flex-col items-center gap-1 py-1">
+      <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+      <span>Formation</span>
+    </a>
+    <a href="#competences" data-section="competences" class="mobile-nav-link flex flex-col items-center gap-1 py-1">
+      <i data-lucide="code" class="w-4 h-4"></i>
+      <span>Compétences</span>
+    </a>
+    <a href="#projets" data-section="projets" class="mobile-nav-link flex flex-col items-center gap-1 py-1">
+      <i data-lucide="folder" class="w-4 h-4"></i>
+      <span>Projets</span>
+    </a>
+    <a href="#contact" data-section="contact" class="mobile-nav-link flex flex-col items-center gap-1 py-1">
+      <i data-lucide="mail" class="w-4 h-4"></i>
+      <span>Contact</span>
+    </a>
+  </div>
+
+  <footer class="border-t border-[#2e3348] bg-[#0a0d1a] py-8 text-center text-xs text-gray-500">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© 2026 Khady Oumar Diallo • UNCHK &amp; Telly Tech</p>
+      <a href="#accueil" data-section="accueil" class="nav-trigger text-violet-400 font-mono hover:underline">Accueil ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const sections = document.querySelectorAll('.portfolio-section');
+    const desktopLinks = document.querySelectorAll('.nav-link');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+    const triggers = document.querySelectorAll('[data-section]');
+
+    function showSection(sectionId, updateHash = true) {
+      const requested = sectionId || 'accueil';
+      const isHome = requested === 'accueil';
+
+      sections.forEach((sec) => {
+        const shouldShow = isHome || sec.id === requested;
+        if (shouldShow) {
+          sec.classList.remove('hidden');
+          sec.classList.remove('section-reveal');
+          void sec.offsetWidth;
+          sec.classList.add('section-reveal');
+        } else {
+          sec.classList.add('hidden');
+          sec.classList.remove('section-reveal');
+        }
+      });
+
+      desktopLinks.forEach((link) => {
+        link.classList.toggle('is-active', link.getAttribute('data-section') === requested);
+      });
+
+      mobileLinks.forEach((link) => {
+        link.classList.toggle('is-active', link.getAttribute('data-section') === requested);
+      });
+
+      if (updateHash) {
+        history.replaceState(null, '', '#' + requested);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    triggers.forEach((el) => {
+      el.addEventListener('click', (e) => {
+        const secId = el.getAttribute('data-section');
+        if (secId) {
+          e.preventDefault();
+          showSection(secId, true);
+        }
+      });
+    });
+
+    const initialHash = window.location.hash.replace('#', '');
+    if (initialHash && (initialHash === 'accueil' || document.getElementById(initialHash))) {
+      showSection(initialHash, false);
+    } else {
+      showSection('accueil', false);
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.body.classList.toggle('bg-[#101320]', isDark);
+      document.body.classList.toggle('text-gray-100', isDark);
+      document.body.classList.toggle('bg-slate-50', !isDark);
+      document.body.classList.toggle('text-slate-900', !isDark);
+    }
+
+    function openPhotoModal() {
+      const modal = document.getElementById('photo-modal');
+      const mainImg = document.getElementById('main-profile-img');
+      const modalImg = document.getElementById('modal-img');
+      if (mainImg && modalImg) {
+        modalImg.src = mainImg.currentSrc || mainImg.src;
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePhotoModal() {
+      const modal = document.getElementById('photo-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePhotoModal();
+    });
+  </script>
+</body>
+</html>
